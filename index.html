@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="LADY GAGA — Интерактивный музыкальный архив, дискография 2008–2026 и актуальная хронология событий." />
+  <title>LADY GAGA — ARCHIVE · 2008—2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chosen Palette: Adaptive Alabaster Porcelain & Liquid Obsidian Chrome (Warm Neutrals #f8f9fa / #090a0d with Monochrome Ink Accents) -->
+  <!-- Application Structure Plan: Single-page architectural sonic archive organized into Hero + Interactive Sculpture & Grammy Countdown, Built-in Audio Console (Spotify Embed + Track Switcher), Filterable 13-Album Discography Grid, Updated 2025-2027 Chronology, and Floating Quick-Switch Mini-Player Dock. Designed for effortless audio exploration across all 13 eras without leaving the page. -->
+  <!-- Visualization & Content Choices: Report/Archive Data -> Interactive Audio & Chronology Exploration -> HTML5 Canvas generative chrome sculpture + Canvas fallback album art + Official Spotify Embed iframe + Dynamic JS state filtering and RU/EN localization. Zero SVG or Mermaid used. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <style>
+    :root {
+      --bg-canvas: #f8f9fa;
+      --bg-surface: #ffffff;
+      --bg-surface-glass: rgba(255, 255, 255, 0.84);
+      --bg-header: rgba(248, 249, 250, 0.86);
+      --bg-muted: #f1f3f6;
+      --bg-muted-hover: #e4e7ed;
+      --ink-primary: #0d0e11;
+      --ink-hero-sub: #5c6270;
+      --ink-secondary: #525763;
+      --ink-tertiary: #7c8290;
+      --accent-bg: #0d0e11;
+      --accent-bg-hover: #272a33;
+      --accent-ink: #ffffff;
+      --line-hairline: rgba(13, 14, 17, 0.09);
+      --line-strong: rgba(13, 14, 17, 0.24);
+      --grid-line: rgba(13, 14, 17, 0.036);
+      --shadow-card: 0 1px 2px rgba(13, 14, 17, 0.03), 0 20px 48px -24px rgba(13, 14, 17, 0.12);
+      --shadow-card-hover: 0 4px 12px rgba(13, 14, 17, 0.04), 0 28px 60px -20px rgba(13, 14, 17, 0.18);
+      --scrollbar-track: #f8f9fa;
+      --scrollbar-thumb: #c5c9d1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #090a0d;
+        --bg-surface: #111318;
+        --bg-surface-glass: rgba(17, 19, 24, 0.84);
+        --bg-header: rgba(9, 10, 13, 0.86);
+        --bg-muted: #191c23;
+        --bg-muted-hover: #232731;
+        --ink-primary: #f3f4f7;
+        --ink-hero-sub: #949aa8;
+        --ink-secondary: #a6acb9;
+        --ink-tertiary: #737987;
+        --accent-bg: #f3f4f7;
+        --accent-bg-hover: #dadde4;
+        --accent-ink: #090a0d;
+        --line-hairline: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.24);
+        --grid-line: rgba(255, 255, 255, 0.035);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 52px -24px rgba(0, 0, 0, 0.75);
+        --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.45), 0 30px 64px -20px rgba(0, 0, 0, 0.85);
+        --scrollbar-track: #090a0d;
+        --scrollbar-thumb: #2b303c;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 84px;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .font-avant {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .font-tech {
+      font-family: 'Space Mono', monospace;
+    }
+
+    .architectural-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .surface-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .surface-solid {
+      background-color: var(--bg-surface);
+      border-color: var(--line-hairline);
+    }
+
+    .surface-muted {
+      background-color: var(--bg-muted);
+      color: var(--ink-primary);
+    }
+
+    .surface-muted:hover {
+      background-color: var(--bg-muted-hover);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-bg);
+      color: var(--accent-ink);
+    }
+
+    .accent-pill:hover {
+      background-color: var(--accent-bg-hover);
+    }
+
+    .ink-main { color: var(--ink-primary); }
+    .ink-hero-sub { color: var(--ink-hero-sub); }
+    .ink-sec { color: var(--ink-secondary); }
+    .ink-ter { color: var(--ink-tertiary); }
+    .border-hair { border-color: var(--line-hairline); }
+    .border-strong { border-color: var(--line-strong); }
+
+    .porcelain-card {
+      background: var(--bg-surface-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line-hairline);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.45s ease;
+    }
+
+    .porcelain-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .album-tile {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-hairline);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.45s ease;
+    }
+
+    .album-tile:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .album-tile.is-selected {
+      border-color: var(--accent-bg);
+      box-shadow: 0 0 0 1px var(--accent-bg), var(--shadow-card-hover);
+    }
+
+    .text-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.04em;
+    }
+
+    .text-mask-inner {
+      display: block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .is-revealed .text-mask-inner,
+    .text-mask-inner.is-revealed {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .fade-rise {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-rise.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes playerTextIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes playerCoverIn {
+      0% {
+        opacity: 0.25;
+        transform: scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .player-anim-1 {
+      animation: playerTextIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .player-anim-2 {
+      animation: playerTextIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+    }
+
+    .player-anim-3 {
+      animation: playerTextIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+
+    .player-anim-4 {
+      animation: playerTextIn 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+    }
+
+    .player-cover-anim {
+      animation: playerCoverIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .rule-expand {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rule-expand.is-revealed {
+      transform: scaleX(1);
+    }
+
+    .geo-play {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 5px 0 5px 9px;
+      border-color: transparent transparent transparent currentColor;
+      display: inline-block;
+      margin-left: 2px;
+    }
+
+    .geo-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-block;
+      position: relative;
+    }
+
+    .geo-ring::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .wave-bar {
+      width: 2px;
+      height: 6px;
+      background: var(--ink-primary);
+      border-radius: 99px;
+      animation: wavePulse 1.2s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.35s; }
+
+    @keyframes wavePulse {
+      0% { height: 4px; opacity: 0.35; }
+      100% { height: 18px; opacity: 1; }
+    }
+
+    .marquee-wrap {
+      display: flex;
+      width: max-content;
+      animation: marqueeRun 42s linear infinite;
+    }
+
+    .marquee-wrap:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .spotify-shell {
+      position: relative;
+      width: 100%;
+      min-height: 152px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-muted);
+      border: 1px solid var(--line-hairline);
+    }
+
+    .spotify-shell iframe {
+      display: block;
+      width: 100%;
+      height: 152px;
+      border: 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-primary);
+    }
+  </style>
+</head>
+<body class="architectural-grid selection:bg-[#0d0e11] selection:text-white dark:selection:bg-[#f3f4f7] dark:selection:text-[#090a0d]">
+
+  <header class="sticky top-0 z-40 surface-header backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <span class="w-8 h-8 rounded-full border border-strong surface-solid flex items-center justify-center font-avant font-extrabold text-xs tracking-tighter ink-main transition-transform duration-500 group-hover:rotate-90">
+          LG
+        </span>
+        <div class="leading-none">
+          <span class="font-avant font-bold text-sm tracking-[0.22em] uppercase ink-main block">LADY GAGA</span>
+          <span class="font-tech text-[10px] tracking-[0.18em] ink-ter uppercase block mt-1">SONIC ARCHIVE // 08—27</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 font-tech text-[11px] uppercase tracking-[0.18em] ink-sec">
+        <a href="#player-console" id="nav-player" class="hover:opacity-75 transition">01 / Плеер</a>
+        <a href="#discography" id="nav-albums" class="hover:opacity-75 transition">02 / 13 Альбомов</a>
+        <a href="#chronology" id="nav-chrono" class="hover:opacity-75 transition">03 / Хронология</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center rounded-full border border-hair surface-solid p-0.5 font-tech text-[11px]" role="group" aria-label="Language switch">
+          <button type="button" id="lang-ru-btn" class="px-2.5 py-1 rounded-full accent-pill font-bold transition">RU</button>
+          <button type="button" id="lang-en-btn" class="px-2.5 py-1 rounded-full ink-sec hover:opacity-80 transition">EN</button>
+        </div>
+
+        <a href="#player-console" class="px-4 py-2 rounded-full accent-pill font-tech text-[11px] uppercase tracking-[0.16em] transition flex items-center gap-2">
+          <span class="geo-play"></span>
+          <span id="header-listen-btn">Слушать</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="relative overflow-hidden border-b border-hair">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <div class="lg:col-span-7 space-y-7 z-10">
+          <div class="fade-rise is-revealed inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full surface-solid border border-hair font-tech text-[11px] tracking-[0.16em] uppercase ink-sec">
+            <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+            <span>EDITION 2026 / 2027 · LITTLE MONSTERS</span>
+          </div>
+
+          <h1 class="font-avant font-extrabold text-5xl sm:text-7xl xl:text-[84px] tracking-[-0.03em] leading-[0.94] uppercase">
+            <span class="text-mask">
+              <span class="text-mask-inner is-revealed ink-hero-sub" style="transition-delay: 80ms;">HAUS OF</span>
+            </span>
+            <span class="text-mask">
+              <span class="text-mask-inner is-revealed ink-main" style="transition-delay: 200ms;">GAGA</span>
+            </span>
+          </h1>
+
+          <p id="hero-subtitle" class="fade-rise is-revealed ink-sec text-base sm:text-lg max-w-xl leading-relaxed font-normal" style="transition-delay: 320ms;">
+            Футуристический аудио-архив всех <strong class="ink-main font-semibold">13 альбомов и саундтреков</strong> Леди Гаги: по одному главному хиту каждой эры во встроенном плеере и актуальный календарь событий на 2026–2027 годы.
+          </p>
+
+          <div class="fade-rise is-revealed porcelain-card rounded-2xl p-5 max-w-xl space-y-2" style="transition-delay: 420ms;">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-tech text-[11px] uppercase tracking-[0.14em] ink-ter">
+              <span id="status-kicker">СТАТУС ГАСТРОЛЕЙ // 2026—2027</span>
+              <span id="status-date" class="ink-main font-bold">ФИНАЛ: 13.04.2026</span>
+            </div>
+            <p id="status-headline" class="text-sm font-semibold ink-main">
+              Новые концертные даты на конец 2026 и 2027 год пока не объявлены
+            </p>
+            <p id="status-body" class="text-xs ink-sec leading-relaxed">
+              Мировой тур <em>The Mayhem Ball</em> ($362,9 млн сборов, 1,6 млн зрителей) завершился в Нью-Йорке. Следующее подтверждённое появление — <strong>69-я церемония «Грэмми» 7 февраля 2027 года</strong>.
+            </p>
+          </div>
+
+          <div class="fade-rise is-revealed flex flex-wrap items-center gap-3.5 pt-1" style="transition-delay: 500ms;">
+            <a href="#player-console" class="px-6 py-3.5 rounded-full accent-pill font-tech text-xs uppercase tracking-[0.16em] transition flex items-center gap-2.5 shadow-sm">
+              <span class="geo-play"></span>
+              <span id="hero-cta-play">Запустить плеер</span>
+            </a>
+            <a href="#discography" id="hero-cta-catalog" class="px-6 py-3.5 rounded-full surface-solid border border-strong ink-main font-tech text-xs uppercase tracking-[0.16em] hover:opacity-80 transition">
+              Каталог 13 релизов ↓
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative flex flex-col items-center">
+          <div class="relative w-full max-w-[440px] aspect-square flex items-center justify-center">
+            <canvas id="abstract-sculpture" class="w-full h-full block cursor-crosshair"></canvas>
+
+            <div class="absolute top-3 left-3 font-tech text-[10px] tracking-[0.18em] uppercase ink-ter surface-solid backdrop-blur px-2.5 py-1 rounded-full border border-hair">
+              FIG. 01 // LIQUID MERCURY
+            </div>
+            <div class="absolute bottom-3 right-3 font-tech text-[10px] tracking-[0.18em] uppercase ink-ter surface-solid backdrop-blur px-2.5 py-1 rounded-full border border-hair">
+              16× GRAMMY WINNER
+            </div>
+          </div>
+
+          <div class="w-full max-w-[440px] porcelain-card rounded-2xl p-4 mt-2">
+            <div class="flex items-center justify-between font-tech text-[10px] uppercase tracking-[0.16em] ink-ter mb-2.5">
+              <span>69TH GRAMMY AWARDS · LOS ANGELES</span>
+              <span class="ink-main font-bold">07.02.2027</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center font-tech">
+              <div class="surface-muted rounded-xl py-2">
+                <div id="cd-days" class="text-lg sm:text-xl font-bold ink-main">--</div>
+                <div id="cd-lbl-days" class="text-[9px] uppercase tracking-widest ink-ter">Дней</div>
+              </div>
+              <div class="surface-muted rounded-xl py-2">
+                <div id="cd-hours" class="text-lg sm:text-xl font-bold ink-main">--</div>
+                <div id="cd-lbl-hours" class="text-[9px] uppercase tracking-widest ink-ter">Часов</div>
+              </div>
+              <div class="surface-muted rounded-xl py-2">
+                <div id="cd-mins" class="text-lg sm:text-xl font-bold ink-main">--</div>
+                <div id="cd-lbl-mins" class="text-[9px] uppercase tracking-widest ink-ter">Мин</div>
+              </div>
+              <div class="surface-muted rounded-xl py-2">
+                <div id="cd-secs" class="text-lg sm:text-xl font-bold ink-main">--</div>
+                <div id="cd-lbl-secs" class="text-[9px] uppercase tracking-widest ink-ter">Сек</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="border-b border-hair surface-solid py-3 overflow-hidden">
+    <div class="marquee-wrap font-tech text-[11px] uppercase tracking-[0.22em] ink-ter">
+      <span class="mx-6">01 // THE FAME (2008) — POKER FACE</span>
+      <span class="mx-6 ink-main font-bold">02 // THE FAME MONSTER (2009) — BAD ROMANCE</span>
+      <span class="mx-6">03 // BORN THIS WAY (2011) — JUDAS</span>
+      <span class="mx-6 ink-main font-bold">04 // ARTPOP (2013) — APPLAUSE</span>
+      <span class="mx-6">05 // CHEEK TO CHEEK (2014)</span>
+      <span class="mx-6 ink-main font-bold">06 // JOANNE (2016) — MILLION REASONS</span>
+      <span class="mx-6">07 // A STAR IS BORN (2018) — SHALLOW</span>
+      <span class="mx-6 ink-main font-bold">08 // CHROMATICA (2020) — RAIN ON ME</span>
+      <span class="mx-6">09 // LOVE FOR SALE (2021)</span>
+      <span class="mx-6 ink-main font-bold">10 // TOP GUN: MAVERICK (2022) — HOLD MY HAND</span>
+      <span class="mx-6">11 // HARLEQUIN (2024) — HAPPY MISTAKE</span>
+      <span class="mx-6 ink-main font-bold">12 // MAYHEM (2025) — DIE WITH A SMILE</span>
+      <span class="mx-6">13 // THE DEVIL WEARS PRADA 2 (2026) — RUNWAY</span>
+      <span class="mx-6">01 // THE FAME (2008) — POKER FACE</span>
+      <span class="mx-6 ink-main font-bold">02 // THE FAME MONSTER (2009) — BAD ROMANCE</span>
+      <span class="mx-6">03 // BORN THIS WAY (2011) — JUDAS</span>
+      <span class="mx-6 ink-main font-bold">04 // ARTPOP (2013) — APPLAUSE</span>
+      <span class="mx-6">05 // CHEEK TO CHEEK (2014)</span>
+      <span class="mx-6 ink-main font-bold">06 // JOANNE (2016) — MILLION REASONS</span>
+      <span class="mx-6">07 // A STAR IS BORN (2018) — SHALLOW</span>
+      <span class="mx-6 ink-main font-bold">08 // CHROMATICA (2020) — RAIN ON ME</span>
+      <span class="mx-6">09 // LOVE FOR SALE (2021)</span>
+      <span class="mx-6 ink-main font-bold">10 // TOP GUN: MAVERICK (2022) — HOLD MY HAND</span>
+      <span class="mx-6">11 // HARLEQUIN (2024) — HAPPY MISTAKE</span>
+      <span class="mx-6 ink-main font-bold">12 // MAYHEM (2025) — DIE WITH A SMILE</span>
+      <span class="mx-6">13 // THE DEVIL WEARS PRADA 2 (2026) — RUNWAY</span>
+    </div>
+  </div>
+
+  <section id="player-console" class="scroll-mt-20 py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="porcelain-card rounded-3xl p-6 sm:p-10 fade-rise">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hair">
+          <div class="flex items-center gap-3">
+            <div class="flex items-end gap-1 h-5" aria-hidden="true">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+            <span class="font-tech text-xs uppercase tracking-[0.2em] ink-sec">
+              <span id="console-kicker">01 // ВСТРОЕННЫЙ АУДИОПЛЕЕР</span> · <strong id="console-index" class="ink-main">01 / 13</strong>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="prev-era-btn" class="px-4 py-2 rounded-full surface-muted font-tech text-xs uppercase tracking-wider transition">
+              ← Пред.
+            </button>
+            <button type="button" id="next-era-btn" class="px-4 py-2 rounded-full accent-pill font-tech text-xs uppercase tracking-wider transition">
+              След. →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8">
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div id="console-cover-frame" class="relative w-full max-w-[300px] aspect-square rounded-2xl overflow-hidden surface-muted border border-hair shadow-sm">
+              <canvas id="active-cover-canvas" width="400" height="400" class="w-full h-full block"></canvas>
+              <img id="active-cover-img" alt="Album Cover" class="hidden absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-xl surface-solid backdrop-blur-md border border-hair font-tech text-[10px] uppercase tracking-wider ink-main">
+                <span id="cover-year-tag">2025</span>
+                <span id="cover-type-tag">STUDIO ALBUM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5">
+            <div id="console-text-stage" class="space-y-2">
+              <div id="console-album-row" class="font-tech text-xs uppercase tracking-[0.18em] ink-ter">
+                <span id="console-album-prefix">АЛЬБОМ:</span> <span id="console-album-name" class="ink-main font-bold">Mayhem</span> · <span id="console-release-date">7 марта 2025</span>
+              </div>
+              <h2 id="console-track-title" class="font-avant font-extrabold text-2xl sm:text-4xl ink-main tracking-tight leading-tight">
+                Die With A Smile (with Bruno Mars)
+              </h2>
+              <p id="console-track-note" class="text-sm ink-sec leading-relaxed max-w-2xl">
+                Абсолютный рекордсмен каталога Леди Гаги: свыше 4,13 млрд прослушиваний в Spotify и статуэтка «Грэмми».
+              </p>
+            </div>
+
+            <div id="console-metrics-row" class="flex flex-wrap items-center gap-3 font-tech text-xs">
+              <span class="px-3.5 py-1.5 rounded-full surface-muted ink-main">
+                Spotify: <strong id="console-streams">4,13 млрд</strong>
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full surface-muted ink-sec">
+                YouTube: <strong id="console-yt-views" class="ink-main">1,94 млрд</strong>
+              </span>
+              <a id="console-yt-external" href="https://www.youtube.com/watch?v=kPa7bsKwL-c" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full surface-solid border border-strong hover:opacity-80 ink-main transition">
+                Смотреть клип на YouTube ↗
+              </a>
+            </div>
+
+            <div class="spotify-shell shadow-sm">
+              <iframe
+                id="spotify-embed-frame"
+                title="Built-in Audio Player"
+                src="https://open.spotify.com/embed/track/2plbrEY59IikOBgBGLjaoe?utm_source=generator&theme=1"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div id="alt-switcher-bar" class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span id="alt-switcher-label" class="font-tech text-xs ink-sec">
+                Альтернативный хит эры: <strong class="ink-main">Abracadabra (901,5 млн)</strong>
+              </span>
+              <button type="button" id="alt-switcher-btn" class="px-4 py-2 rounded-full surface-muted font-tech text-[11px] uppercase tracking-wider transition">
+                Переключить трек
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="discography" class="scroll-mt-20 py-10 sm:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 fade-rise">
+        <div class="space-y-3">
+          <div id="disco-kicker" class="font-tech text-xs uppercase tracking-[0.2em] ink-ter">
+            02 // ДИСКОГРАФИЯ · 2008—2026
+          </div>
+          <h2 id="disco-title" class="font-avant font-extrabold text-3xl sm:text-5xl tracking-tight ink-main">
+            13 альбомов · 13 главных хитов
+          </h2>
+          <p id="disco-desc" class="text-sm ink-sec max-w-xl">
+            Выберите любую карточку релиза, чтобы загрузить главный хит этой эры во встроенный плеер.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="era-filters">
+          <button type="button" data-filter="all" id="flt-all" class="filter-btn px-4 py-2 rounded-full accent-pill font-tech text-[11px] uppercase tracking-wider transition">
+            Все (13)
+          </button>
+          <button type="button" data-filter="solo" id="flt-solo" class="filter-btn px-4 py-2 rounded-full surface-solid border border-hair ink-sec font-tech text-[11px] uppercase tracking-wider transition">
+            Сольные и EP (7)
+          </button>
+          <button type="button" data-filter="soundtrack" id="flt-soundtrack" class="filter-btn px-4 py-2 rounded-full surface-solid border border-hair ink-sec font-tech text-[11px] uppercase tracking-wider transition">
+            Саундтреки (4)
+          </button>
+          <button type="button" data-filter="jazz" id="flt-jazz" class="filter-btn px-4 py-2 rounded-full surface-solid border border-hair ink-sec font-tech text-[11px] uppercase tracking-wider transition">
+            Джаз (2)
+          </button>
+        </div>
+      </div>
+
+      <div class="h-px bg-current opacity-10 rule-expand"></div>
+
+      <div id="discography-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <div class="porcelain-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ink-sec fade-rise">
+        <div id="live-exclusive-note">
+          <strong class="ink-main">Специальный релиз 2026 года:</strong> 14 мая 2026 вышел концертный альбом и фильм <em>Apple Music Live: Mayhem Requiem</em> с живыми симфоническими и рок-версиями песен из альбома <em>Mayhem</em>.
+        </div>
+        <span class="font-tech text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full surface-muted ink-main shrink-0">
+          LIVE RELEASE · 2026
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="chronology" class="scroll-mt-20 py-14 sm:py-20 border-t border-hair">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 fade-rise">
+        <div class="space-y-2">
+          <div id="chrono-kicker" class="font-tech text-xs uppercase tracking-[0.2em] ink-ter">
+            03 // АКТУАЛЬНЫЙ КАЛЕНДАРЬ
+          </div>
+          <h2 id="chrono-title" class="font-avant font-extrabold text-3xl sm:text-5xl tracking-tight ink-main">
+            События 2026—2027
+          </h2>
+        </div>
+        <div class="font-tech text-xs ink-sec surface-solid border border-hair px-4 py-2 rounded-full">
+          <span id="chrono-sync-lbl">Дата синхронизирована:</span> <strong id="today-label" class="ink-main">2026-11-24</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4 fade-rise">
+          <div class="flex items-center justify-between font-tech text-xs uppercase tracking-[0.16em] ink-main">
+            <span class="flex items-center gap-2"><span class="geo-ring"></span> <span id="upcoming-heading">Предстоящие события</span></span>
+            <span id="upcoming-count" class="px-2.5 py-0.5 rounded-full accent-pill text-[10px]">1</span>
+          </div>
+          <div id="upcoming-list" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4 fade-rise">
+          <div class="flex items-center justify-between font-tech text-xs uppercase tracking-[0.16em] ink-sec">
+            <span id="past-heading">Прошедшие вехи 2025—2026</span>
+            <span id="past-count" class="px-2.5 py-0.5 rounded-full surface-muted ink-main text-[10px]">8</span>
+          </div>
+          <div id="past-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-hair surface-solid py-8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-tech text-[11px] uppercase tracking-[0.16em] ink-ter">
+      <div>LADY GAGA · LITTLE MONSTERS ARCHIVE</div>
+      <div>
+        FAN PAGE 2026 · MADE BY <a href="https://t.me/lgsfs" target="_blank" rel="noopener noreferrer" class="ink-main font-bold underline opacity-90 hover:opacity-100 transition lowercase">https://t.me/lgsfs</a>
+      </div>
+      <div>2008 — 2027 EDITION</div>
+    </div>
+  </footer>
+
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-3xl">
+    <div class="porcelain-card rounded-full px-3.5 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative w-9 h-9 rounded-full overflow-hidden surface-muted border border-hair shrink-0">
+          <canvas id="mini-cover-canvas" width="80" height="80" class="w-full h-full block"></canvas>
+          <img id="mini-cover-img" alt="Mini cover" class="hidden absolute inset-0 w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div id="mini-track-title" class="font-avant font-bold text-xs sm:text-sm ink-main truncate">Die With A Smile (with Bruno Mars)</div>
+          <div id="mini-album-title" class="font-tech text-[10px] uppercase tracking-wider ink-ter truncate">Mayhem · 2025</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="mini-prev-btn" class="w-8 h-8 rounded-full surface-muted font-tech text-xs flex items-center justify-center transition" title="Previous">
+          ←
+        </button>
+        <button type="button" id="mini-next-btn" class="w-8 h-8 rounded-full surface-muted font-tech text-xs flex items-center justify-center transition" title="Next">
+          →
+        </button>
+        <a href="#player-console" id="mini-open-btn" class="px-3.5 py-1.5 rounded-full accent-pill font-tech text-[10px] uppercase tracking-wider flex items-center gap-1.5 transition">
+          <span class="geo-play"></span>
+          <span id="mini-open-lbl">Плеер</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UI_STRINGS = {
+      ru: {
+        navPlayer: "01 / Плеер",
+        navAlbums: "02 / 13 Альбомов",
+        navChrono: "03 / Хронология",
+        headerListen: "Слушать",
+        heroSubtitle: 'Футуристический аудио-архив всех <strong class="ink-main font-semibold">13 альбомов и саундтреков</strong> Леди Гаги: по одному главному хиту каждой эры во встроенном плеере и актуальный календарь событий на 2026–2027 годы.',
+        statusKicker: "СТАТУС ГАСТРОЛЕЙ // 2026—2027",
+        statusDate: "ФИНАЛ: 13.04.2026",
+        statusHeadline: "Новые концертные даты на конец 2026 и 2027 год пока не объявлены",
+        statusBody: 'Мировой тур <em>The Mayhem Ball</em> ($362,9 млн сборов, 1,6 млн зрителей) завершился в Нью-Йорке. Следующее подтверждённое появление — <strong>69-я церемония «Грэмми» 7 февраля 2027 года</strong>.',
+        heroCtaPlay: "Запустить плеер",
+        heroCtaCatalog: "Каталог 13 релизов ↓",
+        cdDays: "Дней",
+        cdHours: "Часов",
+        cdMins: "Мин",
+        cdSecs: "Сек",
+        consoleKicker: "01 // ВСТРОЕННЫЙ АУДИОПЛЕЕР",
+        prevBtn: "← Пред.",
+        nextBtn: "След. →",
+        albumPrefix: "АЛЬБОМ:",
+        ytExternal: "Смотреть клип на YouTube ↗",
+        altSwitchBtn: "Переключить трек",
+        altPrimaryPrefix: "Основной трек эры:",
+        altSecondaryPrefix: "Альтернативный хит эры:",
+        discoKicker: "02 // ДИСКОГРАФИЯ · 2008—2026",
+        discoTitle: "13 альбомов · 13 главных хитов",
+        discoDesc: "Выберите любую карточку релиза, чтобы загрузить главный хит этой эры во встроенный плеер.",
+        fltAll: "Все (13)",
+        fltSolo: "Сольные и EP (7)",
+        fltSoundtrack: "Саундтреки (4)",
+        fltJazz: "Джаз (2)",
+        liveExclusive: '<strong class="ink-main">Специальный релиз 2026 года:</strong> 14 мая 2026 вышел концертный альбом и фильм <em>Apple Music Live: Mayhem Requiem</em> с живыми симфоническими и рок-версиями песен из альбома <em>Mayhem</em>.',
+        chronoKicker: "03 // АКТУАЛЬНЫЙ КАЛЕНДАРЬ",
+        chronoTitle: "События 2026—2027",
+        chronoSync: "Дата синхронизирована:",
+        upcomingHeading: "Предстоящие события",
+        pastHeading: "Прошедшие вехи 2025—2026",
+        tileActive: "В ПЛЕЕРЕ",
+        tilePlay: "СЛУШАТЬ",
+        miniOpen: "Плеер"
+      },
+      en: {
+        navPlayer: "01 / Player",
+        navAlbums: "02 / 13 Albums",
+        navChrono: "03 / Chronology",
+        headerListen: "Listen",
+        heroSubtitle: 'Futuristic sonic archive of all <strong class="ink-main font-semibold">13 albums and soundtracks</strong> by Lady Gaga: one signature hit from every era in the built-in player plus the updated 2026–2027 timeline.',
+        statusKicker: "TOUR STATUS // 2026—2027",
+        statusDate: "FINALE: 13.04.2026",
+        statusHeadline: "No new concert dates for late 2026 or 2027 have been announced yet",
+        statusBody: '<em>The Mayhem Ball</em> world tour ($362.9M gross, 1.6M tickets sold) concluded in New York City. Next confirmed appearance: the <strong>69th Annual Grammy Awards on February 7, 2027</strong>.',
+        heroCtaPlay: "Launch Player",
+        heroCtaCatalog: "Explore 13 Releases ↓",
+        cdDays: "Days",
+        cdHours: "Hours",
+        cdMins: "Mins",
+        cdSecs: "Secs",
+        consoleKicker: "01 // BUILT-IN AUDIO CONSOLE",
+        prevBtn: "← Prev",
+        nextBtn: "Next →",
+        albumPrefix: "ALBUM:",
+        ytExternal: "Watch Video on YouTube ↗",
+        altSwitchBtn: "Switch Track",
+        altPrimaryPrefix: "Primary era track:",
+        altSecondaryPrefix: "Alternate era hit:",
+        discoKicker: "02 // DISCOGRAPHY · 2008—2026",
+        discoTitle: "13 Albums · 13 Signature Hits",
+        discoDesc: "Select any release card below to load that era's flagship hit into the built-in audio console.",
+        fltAll: "All (13)",
+        fltSolo: "Solo & EP (7)",
+        fltSoundtrack: "Soundtracks (4)",
+        fltJazz: "Jazz (2)",
+        liveExclusive: '<strong class="ink-main">2026 Special Release:</strong> On May 14, 2026, Lady Gaga premiered the concert film and live album <em>Apple Music Live: Mayhem Requiem</em> featuring symphonic and rock arrangements of <em>Mayhem</em>.',
+        chronoKicker: "03 // UPDATED TIMELINE",
+        chronoTitle: "Events 2026—2027",
+        chronoSync: "Synced date:",
+        upcomingHeading: "Upcoming Events",
+        pastHeading: "2025—2026 Milestones",
+        tileActive: "PLAYING",
+        tilePlay: "LISTEN",
+        miniOpen: "Player"
+      }
+    };
+
+    const ALBUMS = [
+      {
+        id: "mayhem",
+        index: "01",
+        year: 2025,
+        releaseDate: { ru: "7 марта 2025", en: "March 7, 2025" },
+        album: "Mayhem",
+        localCovers: ["./Mayhem_(album).jpg", "./mayhem.jpg", "./mayhem.png"],
+        itunesId: "1792669963",
+        itunesQuery: "MAYHEM Lady Gaga",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toUpperCase() === "MAYHEM" && r.trackCount >= 14,
+        fallbackCover: "https://coverartarchive.org/release-group/c3b1b32b-584c-4821-8851-38637186c4d6/front-500",
+        type: "solo",
+        typeLabel: { ru: "Сольный альбом", en: "Studio Album" },
+        track: "Die With A Smile (with Bruno Mars)",
+        streams: { ru: "4,13 млрд", en: "4.13B" },
+        ytViews: { ru: "1,94 млрд", en: "1.94B" },
+        spotifyId: "2plbrEY59IikOBgBGLjaoe",
+        youtubeUrl: "https://www.youtube.com/watch?v=kPa7bsKwL-c",
+        seed: 11,
+        note: {
+          ru: "Абсолютный рекордсмен каталога Леди Гаги: свыше 4,13 млрд прослушиваний в Spotify и статуэтка «Грэмми».",
+          en: "Lady Gaga's all-time streaming record holder with over 4.13 billion Spotify streams and a Grammy win."
+        },
+        alt: {
+          label: { ru: "Abracadabra (901,5 млн)", en: "Abracadabra (901.5M)" },
+          track: "Abracadabra",
+          streams: { ru: "901,5 млн", en: "901.5M" },
+          ytViews: { ru: "273,2 млн", en: "273.2M" },
+          spotifyId: "5ZLUm9eab8y3tqQ1OhQSHI",
+          youtubeUrl: "https://www.youtube.com/watch?v=vBynw9Isr28",
+          note: {
+            ru: "Главный сольный танцевальный хит альбома Mayhem и лауреат «Грэмми-2026» за лучшую танцевальную поп-запись.",
+            en: "Flagship solo dance hit from Mayhem and 2026 Grammy winner for Best Dance Pop Recording."
+          }
+        }
+      },
+      {
+        id: "prada2",
+        index: "02",
+        year: 2026,
+        releaseDate: { ru: "1 мая 2026", en: "May 1, 2026" },
+        album: "The Devil Wears Prada 2",
+        localCovers: ["./Lady_Gaga,_Doechii_-_Runway.png", "./Lady_Gaga,_Doechii_–_Runway.png", "./prada2.png", "./prada2.jpg"],
+        itunesQuery: "Lady Gaga Doechii RUNWAY",
+        type: "soundtrack",
+        typeLabel: { ru: "Саундтрек", en: "Soundtrack" },
+        track: "RUNWAY (with Doechii)",
+        streams: { ru: "87,7 млн", en: "87.7M" },
+        ytViews: { ru: "31,4 млн", en: "31.4M" },
+        spotifyId: "7BjcYqD0CqXnG45ezWSTYR",
+        youtubeUrl: "https://www.youtube.com/watch?v=XXIX2WnfbpE",
+        seed: 22,
+        note: {
+          ru: "Лид-сингл из сиквела «Дьявол носит Prada 2» — двойной номинант на премию «Грэмми-2027».",
+          en: "Lead single from The Devil Wears Prada 2 — two-time nominee at the 2027 Grammy Awards."
+        }
+      },
+      {
+        id: "harlequin",
+        index: "03",
+        year: 2024,
+        releaseDate: { ru: "27 сентября 2024", en: "September 27, 2024" },
+        album: "Harlequin",
+        localCovers: ["./Harlequin_Lady_Gaga_cover_art.png", "./harlequin.png", "./harlequin.jpg"],
+        itunesQuery: "Lady Gaga Harlequin",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().includes("harlequin"),
+        type: "soundtrack",
+        typeLabel: { ru: "Компаньон-альбом", en: "Companion Album" },
+        track: "Happy Mistake",
+        streams: { ru: "28,0 млн", en: "28.0M" },
+        ytViews: { ru: "2,1 млн", en: "2.1M" },
+        spotifyId: "5DQIZ8XC0EP7cfRFrtzY5h",
+        youtubeUrl: "https://www.youtube.com/watch?v=IA8irK7F2Pk",
+        seed: 33,
+        note: {
+          ru: "Самая прослушиваемая композиция с джаз-рок альбома Harlequin, номинированного на «Грэмми-2026».",
+          en: "Most-streamed track from the 2026 Grammy-nominated jazz-rock companion album Harlequin."
+        }
+      },
+      {
+        id: "topgun",
+        index: "04",
+        year: 2022,
+        releaseDate: { ru: "27 мая 2022", en: "May 27, 2022" },
+        album: "Top Gun: Maverick",
+        localCovers: ["./Lady_Gaga_-_Hold_My_Hand.png", "./Lady_Gaga_–_Hold_My_Hand.png", "./topgun.png", "./topgun.jpg"],
+        itunesQuery: "Lady Gaga Hold My Hand",
+        type: "soundtrack",
+        typeLabel: { ru: "Саундтрек", en: "Soundtrack" },
+        track: "Hold My Hand",
+        streams: { ru: "457,3 млн", en: "457.3M" },
+        ytViews: { ru: "344,3 млн", en: "344.3M" },
+        spotifyId: "1c2hJSwcCfoPEw1su83Sw0",
+        youtubeUrl: "https://www.youtube.com/watch?v=O2CIAKVTOrc",
+        seed: 44,
+        note: {
+          ru: "Эпическая рок-баллада для блокбастера «Топ Ган: Мэверик», номинированная на премию «Оскар».",
+          en: "Academy Award-nominated arena rock ballad written for Top Gun: Maverick."
+        }
+      },
+      {
+        id: "loveforsale",
+        index: "05",
+        year: 2021,
+        releaseDate: { ru: "30 сентября 2021", en: "September 30, 2021" },
+        album: "Love for Sale",
+        localCovers: ["./Love_for_Sale.png", "./loveforsale.png", "./loveforsale.jpg"],
+        itunesQuery: "Tony Bennett Lady Gaga Love for Sale",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().includes("love for sale"),
+        type: "jazz",
+        typeLabel: { ru: "Джаз с Т. Беннеттом", en: "Jazz w/ T. Bennett" },
+        track: "I've Got You Under My Skin",
+        streams: { ru: "15,2 млн", en: "15.2M" },
+        ytViews: { ru: "20,0 млн", en: "20.0M" },
+        spotifyId: "6jz5HzDmPuQ24U7u7KfKGw",
+        youtubeUrl: "https://www.youtube.com/watch?v=xyTa_gJkYwI",
+        seed: 55,
+        note: {
+          ru: "Трибьют Коулу Портеру и финальный студийный альбом легендарного дуэта с Тони Беннеттом.",
+          en: "Cole Porter tribute and final studio album by Tony Bennett and Lady Gaga."
+        }
+      },
+      {
+        id: "chromatica",
+        index: "06",
+        year: 2020,
+        releaseDate: { ru: "29 мая 2020", en: "May 29, 2020" },
+        album: "Chromatica",
+        localCovers: ["./Lady_Gaga_Chromatica_Cover_Art.png", "./chromatica.png", "./chromatica.jpg"],
+        itunesQuery: "Lady Gaga Chromatica",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase() === "chromatica",
+        type: "solo",
+        typeLabel: { ru: "Сольный альбом", en: "Studio Album" },
+        track: "Rain On Me (with Ariana Grande)",
+        streams: { ru: "1,29 млрд", en: "1.29B" },
+        ytViews: { ru: "469,9 млн", en: "469.9M" },
+        spotifyId: "7ju97lgwC2rKQ6wwsf9no9",
+        youtubeUrl: "https://www.youtube.com/watch?v=AoAm4om0wTs",
+        seed: 66,
+        note: {
+          ru: "Дебют на №1 в Billboard Hot 100 и статуэтка «Грэмми» за лучшее поп-исполнение дуэтом.",
+          en: "Debuted at #1 on the Billboard Hot 100 and won the Grammy for Best Pop Duo/Group Performance."
+        }
+      },
+      {
+        id: "asib",
+        index: "07",
+        year: 2018,
+        releaseDate: { ru: "5 октября 2018", en: "October 5, 2018" },
+        album: "A Star Is Born",
+        localCovers: ["./A_Star_Is_Born_2018.jpg", "./asib.jpg", "./asib.png"],
+        itunesQuery: "Lady Gaga Bradley Cooper A Star Is Born Soundtrack",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().includes("a star is born"),
+        type: "soundtrack",
+        typeLabel: { ru: "Саундтрек", en: "Soundtrack" },
+        track: "Shallow (with Bradley Cooper)",
+        streams: { ru: "3,21 млрд", en: "3.21B" },
+        ytViews: { ru: "1,90 млрд", en: "1.90B" },
+        spotifyId: "2VxeLyX666F8uXCJ0dZF8B",
+        youtubeUrl: "https://www.youtube.com/watch?v=bo_efYhYU2A",
+        seed: 77,
+        note: {
+          ru: "Лауреат «Оскара», «Золотого глобуса» и двух «Грэмми» — второй самый популярный трек в карьере.",
+          en: "Winner of the Academy Award, Golden Globe, and two Grammys — Gaga's second biggest song."
+        }
+      },
+      {
+        id: "joanne",
+        index: "08",
+        year: 2016,
+        releaseDate: { ru: "21 октября 2016", en: "October 21, 2016" },
+        album: "Joanne",
+        localCovers: ["./Lady_Gaga_—_Joanne.jpeg", "./Lady_Gaga_–_Joanne.jpeg", "./Lady_Gaga_-_Joanne.jpeg", "./joanne.jpeg", "./joanne.jpg"],
+        itunesQuery: "Lady Gaga Joanne",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().startsWith("joanne"),
+        type: "solo",
+        typeLabel: { ru: "Сольный альбом", en: "Studio Album" },
+        track: "Million Reasons",
+        streams: { ru: "1,03 млрд", en: "1.03B" },
+        ytViews: { ru: "355,0 млн", en: "355.0M" },
+        spotifyId: "50PWlIBU7PlGGwzgN8TiFJ",
+        youtubeUrl: "https://www.youtube.com/watch?v=en2D_5TzXCA",
+        seed: 88,
+        note: {
+          ru: "Искренняя баллада с альбома Joanne, преодолевшая отметку в 1 миллиард стримов в Spotify.",
+          en: "Heartfelt ballad from Joanne that surpassed 1 billion streams on Spotify."
+        }
+      },
+      {
+        id: "cheektocheek",
+        index: "09",
+        year: 2014,
+        releaseDate: { ru: "19 сентября 2014", en: "September 19, 2014" },
+        album: "Cheek to Cheek",
+        localCovers: ["./Tony_Bennett_and_LadyCTC.png", "./cheektocheek.png", "./cheektocheek.jpg"],
+        itunesQuery: "Tony Bennett Lady Gaga Cheek to Cheek",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().includes("cheek to cheek"),
+        type: "jazz",
+        typeLabel: { ru: "Джаз с Т. Беннеттом", en: "Jazz w/ T. Bennett" },
+        track: "Cheek To Cheek",
+        streams: { ru: "42,2 млн", en: "42.2M" },
+        ytViews: { ru: "1,5 млн", en: "1.5M" },
+        spotifyId: "0HuhtLZ5HlVFvh2KVgn8Gc",
+        youtubeUrl: "https://www.youtube.com/watch?v=jR7A-MHIedQ",
+        seed: 99,
+        note: {
+          ru: "Лидер по прослушиваниям с первого совместного джазового альбома Гаги и Тони Беннетта.",
+          en: "Top-streamed recording from Gaga and Tony Bennett's first collaborative jazz album."
+        },
+        alt: {
+          label: { ru: "Anything Goes (35,6 млн)", en: "Anything Goes (35.6M)" },
+          track: "Anything Goes",
+          streams: { ru: "35,6 млн", en: "35.6M" },
+          ytViews: { ru: "8,0 млн", en: "8.0M" },
+          spotifyId: "3Cq4BUlxDg4ulj7XnN2COP",
+          youtubeUrl: "https://www.youtube.com/watch?v=Fg1meK-IgOM",
+          note: {
+            ru: "Студийное видео-исполнение лид-сингла из альбома Cheek to Cheek.",
+            en: "Studio performance video for the lead single from Cheek to Cheek."
+          }
+        }
+      },
+      {
+        id: "artpop",
+        index: "10",
+        year: 2013,
+        releaseDate: { ru: "6 ноября 2013", en: "November 6, 2013" },
+        album: "ARTPOP",
+        localCovers: ["./Artpopalbumcover.png", "./artpop.png", "./artpop.jpg"],
+        itunesQuery: "Lady Gaga ARTPOP",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase() === "artpop",
+        type: "solo",
+        typeLabel: { ru: "Сольный альбом", en: "Studio Album" },
+        track: "Applause",
+        streams: { ru: "855,3 млн", en: "855.3M" },
+        ytViews: { ru: "474,5 млн", en: "474.5M" },
+        spotifyId: "63LAR8TGAGvpfLLM8Z1weo",
+        youtubeUrl: "https://www.youtube.com/watch?v=pco91kroVgQ",
+        seed: 110,
+        note: {
+          ru: "Главный электро-поп манифест эры ARTPOP — 855,3 млн стримов и культовый клип Инез и Винуда.",
+          en: "Signature electro-pop anthem of the ARTPOP era with 855.3M Spotify streams."
+        }
+      },
+      {
+        id: "bornthisway",
+        index: "11",
+        year: 2011,
+        releaseDate: { ru: "23 мая 2011", en: "May 23, 2011" },
+        album: "Born This Way",
+        localCovers: ["./Lady_Gaga_Born_This_Way.jpg", "./bornthisway.jpg", "./bornthisway.png"],
+        itunesQuery: "Lady Gaga Born This Way",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().startsWith("born this way"),
+        type: "solo",
+        typeLabel: { ru: "Сольный альбом", en: "Studio Album" },
+        track: "Judas",
+        streams: { ru: "1,32 млрд", en: "1.32B" },
+        ytViews: { ru: "617,5 млн", en: "617.5M" },
+        spotifyId: "0QkWikH5Z3U0f79T9iuF6c",
+        youtubeUrl: "https://www.youtube.com/watch?v=wagn8Wrmzuc",
+        seed: 121,
+        note: {
+          ru: "Лидер альбома Born This Way по прослушиваниям в Spotify (более 1,15 млн стримов ежедневно).",
+          en: "Most-streamed track from Born This Way on Spotify, averaging over 1.15M daily streams."
+        },
+        alt: {
+          label: { ru: "Born This Way (874,1 млн)", en: "Born This Way (874.1M)" },
+          track: "Born This Way",
+          streams: { ru: "874,1 млн", en: "874.1M" },
+          ytViews: { ru: "335,0 млн", en: "335.0M" },
+          spotifyId: "6r2BECwMgEoRb5yLfp0Hca",
+          youtubeUrl: "https://www.youtube.com/watch?v=wV1FrqwZyKw",
+          note: {
+            ru: "Главный манифест и заглавный хит альбома Born This Way, 6 недель возглавлявший Billboard Hot 100.",
+            en: "Iconic title anthem of Born This Way that spent six weeks at #1 on the Billboard Hot 100."
+          }
+        }
+      },
+      {
+        id: "thefamemonster",
+        index: "12",
+        year: 2009,
+        releaseDate: { ru: "18 ноября 2009", en: "November 18, 2009" },
+        album: "The Fame Monster",
+        localCovers: ["./The_Fame_Monster.jpg", "./thefamemonster.jpg", "./thefamemonster.png"],
+        itunesQuery: "Lady Gaga The Fame Monster",
+        matchAlbum: (r) => r.collectionName && r.collectionName.toLowerCase().includes("the fame monster"),
+        type: "solo",
+        typeLabel: { ru: "Переиздание / EP", en: "Reissue / EP" },
+        track: "Bad Romance",
+        streams: { ru: "2,05 млрд", en: "2.05B" },
+        ytViews: { ru: "2,10 млрд", en: "2.10B" },
+        spotifyId: "0SiywuOBRcynK0uKGWdCnn",
+        youtubeUrl: "https://www.youtube.com/watch?v=qrO4YZeyl0I",
+        seed: 132,
+        note: {
+          ru: "Самый просматриваемый клип Леди Гаги на YouTube (2,10 млрд) и визитная карточка поп-культуры XXI века.",
+          en: "Lady Gaga's most-watched YouTube video (2.10B views) and a defining pop milestone."
+        }
+      },
+      {
+        id: "thefame",
+        index: "13",
+        year: 2008,
+        releaseDate: { ru: "19 августа 2008", en: "August 19, 2008" },
+        album: "The Fame",
+        localCovers: ["./Album_Cover-The_Fame.jpg", "./thefame.jpg", "./thefame.png"],
+        itunesId: "1440859150",
+        itunesQuery: "Lady Gaga The Fame",
+        matchAlbum: (r) =>
+          r.collectionName &&
+          r.collectionName.toLowerCase() === "the fame" &&
+          (!r.releaseDate || r.releaseDate.startsWith("2008")),
+        fallbackCover: "https://coverartarchive.org/release-group/a0422546-3224-3922-9157-1f12d665963e/front-500",
+        type: "solo",
+        typeLabel: { ru: "Дебютный альбом", en: "Debut Album" },
+        track: "Poker Face",
+        streams: { ru: "2,37 млрд", en: "2.37B" },
+        ytViews: { ru: "1,84 млрд", en: "1.84B" },
+        spotifyId: "1QV6tiMFM6fSOKOGLMHYYg",
+        youtubeUrl: "https://www.youtube.com/watch?v=bESGLojNYSo",
+        seed: 143,
+        note: {
+          ru: "Бриллиантовый дебютный мегахит с альбома The Fame — более 2,37 млрд прослушиваний на Spotify.",
+          en: "RIAA Diamond-certified debut smash from The Fame with over 2.37 billion Spotify streams."
+        }
+      }
+    ];
+
+    const CHRONOLOGY = [
+      {
+        date: "2027-02-07",
+        displayDate: { ru: "7 февраля 2027", en: "February 7, 2027" },
+        title: { ru: "69-я церемония премии «Грэмми»", en: "69th Annual Grammy Awards" },
+        location: { ru: "Crypto.com Arena, Лос-Анджелес", en: "Crypto.com Arena, Los Angeles" },
+        details: {
+          ru: "Две номинации за «RUNWAY» (with Doechii) из саундтрека «Дьявол носит Prada 2» и номинация сборника саундтреков.",
+          en: "Two nominations for 'RUNWAY' (with Doechii) from The Devil Wears Prada 2 plus Best Compilation Soundtrack."
+        }
+      },
+      {
+        date: "2026-11-16",
+        displayDate: { ru: "16 ноября 2026", en: "November 16, 2026" },
+        title: { ru: "Номинации на премию «Грэмми-2027»", en: "2027 Grammy Nominations Announced" },
+        location: { ru: "Recording Academy", en: "Recording Academy" },
+        details: {
+          ru: "Трек «RUNWAY» номинирован в категориях Best Pop Duo/Group Performance и Best Song Written for Visual Media.",
+          en: "'RUNWAY' nominated for Best Pop Duo/Group Performance and Best Song Written for Visual Media."
+        }
+      },
+      {
+        date: "2026-05-14",
+        displayDate: { ru: "14 мая 2026", en: "May 14, 2026" },
+        title: { ru: "Концертный альбом Apple Music Live: Mayhem Requiem", en: "Apple Music Live: Mayhem Requiem Release" },
+        location: { ru: "Apple Music", en: "Apple Music" },
+        details: {
+          ru: "Премьера концертного фильма и живого альбома с симфоническими и рок-аранжировками композиций эры Mayhem.",
+          en: "Premiere of the live concert film and album featuring symphonic and rock rearrangements of Mayhem."
+        }
+      },
+      {
+        date: "2026-05-01",
+        displayDate: { ru: "1 мая 2026", en: "May 1, 2026" },
+        title: { ru: "Премьера фильма и саундтрека «Дьявол носит Prada 2»", en: "The Devil Wears Prada 2 Film & Soundtrack" },
+        location: { ru: "Мировой прокат ($693,5 млн сборов) и Disney+", en: "Worldwide Theatrical ($693.5M) & Disney+" },
+        details: {
+          ru: "Камео Леди Гаги и три оригинальные песни для картины, возглавляемые дуэтом «RUNWAY» с Doechii.",
+          en: "Cameo appearance by Lady Gaga and three original songs led by 'RUNWAY' with Doechii."
+        }
+      },
+      {
+        date: "2026-04-13",
+        displayDate: { ru: "13 апреля 2026", en: "April 13, 2026" },
+        title: { ru: "Триумфальный финал тура The Mayhem Ball", en: "The Mayhem Ball World Tour Finale" },
+        location: { ru: "Madison Square Garden, Нью-Йорк", en: "Madison Square Garden, New York" },
+        details: {
+          ru: "Завершение самого кассового тура в карьере певицы: $362,9 млн сборов и 1,6 млн проданных билетов.",
+          en: "Conclusion of Gaga's highest-grossing tour ever: $362.9M box office and 1.6M tickets sold."
+        }
+      },
+      {
+        date: "2026-02-08",
+        displayDate: { ru: "8 февраля 2026", en: "February 8, 2026" },
+        title: { ru: "Выступление на Super Bowl LX Halftime Show", en: "Super Bowl LX Halftime Show Appearance" },
+        location: { ru: "Levi's Stadium, Санта-Клара", en: "Levi's Stadium, Santa Clara" },
+        details: {
+          ru: "Специальный гость шоу Bad Bunny: живая сальса-версия «Die With A Smile».",
+          en: "Special guest during Bad Bunny's halftime set performing a live salsa arrangement of 'Die With A Smile'."
+        }
+      },
+      {
+        date: "2026-02-01",
+        displayDate: { ru: "1 февраля 2026", en: "February 1, 2026" },
+        title: { ru: "Две победы на 68-й премии «Грэмми»", en: "Two Wins at the 68th Grammy Awards" },
+        location: { ru: "Лос-Анджелес", en: "Los Angeles" },
+        details: {
+          ru: "Победы в категориях Best Pop Vocal Album (Mayhem) и Best Dance Pop Recording (Abracadabra) при 7 номинациях.",
+          en: "Won Best Pop Vocal Album (Mayhem) and Best Dance Pop Recording (Abracadabra) out of 7 nominations."
+        }
+      },
+      {
+        date: "2025-05-03",
+        displayDate: { ru: "3 мая 2025", en: "May 3, 2025" },
+        title: { ru: "Рекордный концерт на пляже Копакабана", en: "Historic Copacabana Beach Concert" },
+        location: { ru: "Рио-де-Жанейро, Бразилия", en: "Rio de Janeiro, Brazil" },
+        details: {
+          ru: "Бесплатное шоу собрало от 2,1 до 2,5 млн зрителей — абсолютный рекорд посещаемости для сольных исполнительниц.",
+          en: "Free beachfront concert drew 2.1 to 2.5 million spectators — an all-time record for a solo female artist."
+        }
+      },
+      {
+        date: "2025-03-07",
+        displayDate: { ru: "7 марта 2025", en: "March 7, 2025" },
+        title: { ru: "Выход студийного альбома Mayhem", en: "Release of Studio Album Mayhem" },
+        location: { ru: "Streamline / Interscope", en: "Streamline / Interscope" },
+        details: {
+          ru: "Платиновый статус в США и №9 в мировом годовом рейтинге самых продаваемых альбомов IFPI.",
+          en: "RIAA Platinum-certified in the US and #9 on the IFPI Global Album Sales Chart."
+        }
+      }
+    ];
+
+    const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const state = {
+      lang: localStorage.getItem("lg_lang") === "en" ? "en" : "ru",
+      isDark: darkMediaQuery.matches,
+      activeId: "mayhem",
+      useAltMap: {},
+      filter: "all",
+      resolvedLocalCover: {},
+      localFailed: {},
+      onlineFallbacks: {}
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function drawAbstractCover(canvas, seed, labelText) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const dark = state.isDark;
+      ctx.clearRect(0, 0, w, h);
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      if (dark) {
+        bg.addColorStop(0, "#171920");
+        bg.addColorStop(0.55, "#101217");
+        bg.addColorStop(1, "#090a0d");
+      } else {
+        bg.addColorStop(0, "#ffffff");
+        bg.addColorStop(0.55, "#eceef3");
+        bg.addColorStop(1, "#d8dce5");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 6; i++) {
+        const angle = seed * 0.7 + i * 1.15;
+        const cx = w * 0.5 + Math.cos(angle) * (w * 0.16);
+        const cy = h * 0.46 + Math.sin(angle * 1.3) * (h * 0.16);
+        const r = w * (0.14 + ((seed + i * 17) % 24) * 0.01);
+
+        const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.05, cx, cy, r);
+        if (dark) {
+          grad.addColorStop(0, "rgba(255, 255, 255, 0.24)");
+          grad.addColorStop(0.55, "rgba(110, 118, 134, 0.16)");
+          grad.addColorStop(1, "rgba(255, 255, 255, 0.03)");
+        } else {
+          grad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+          grad.addColorStop(0.55, "rgba(195, 200, 210, 0.42)");
+          grad.addColorStop(1, "rgba(13, 14, 17, 0.08)");
+        }
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = dark ? "rgba(255, 255, 255, 0.14)" : "rgba(13, 14, 17, 0.12)";
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = dark ? "rgba(255, 255, 255, 0.28)" : "rgba(13, 14, 17, 0.2)";
+      ctx.font = "700 13px 'Space Mono', monospace";
+      ctx.fillText(labelText.toUpperCase(), 20, 32);
+    }
+
+    function bindCoverToImg(imgEl, albumItem) {
+      if (!imgEl || !albumItem) return;
+      imgEl.dataset.albumId = albumItem.id;
+      imgEl.classList.add("hidden");
+
+      const applyOnlineFallback = () => {
+        const fallbackUrl = state.onlineFallbacks[albumItem.id] || albumItem.fallbackCover;
+        if (fallbackUrl) {
+          imgEl.onerror = () => imgEl.classList.add("hidden");
+          imgEl.onload = () => imgEl.classList.remove("hidden");
+          imgEl.src = fallbackUrl;
+        } else {
+          imgEl.dataset.waitingFallback = "true";
+        }
+      };
+
+      const cachedLocal = state.resolvedLocalCover[albumItem.id];
+      if (cachedLocal) {
+        imgEl.onerror = () => {
+          delete state.resolvedLocalCover[albumItem.id];
+          applyOnlineFallback();
+        };
+        imgEl.onload = () => imgEl.classList.remove("hidden");
+        imgEl.src = cachedLocal;
+        return;
+      }
+
+      const candidates = albumItem.localCovers || [];
+      if (!state.localFailed[albumItem.id] && candidates.length > 0) {
+        let idx = 0;
+        const tryNextLocal = () => {
+          if (idx >= candidates.length) {
+            state.localFailed[albumItem.id] = true;
+            applyOnlineFallback();
+            return;
+          }
+          const candidate = candidates[idx++];
+          imgEl.onerror = tryNextLocal;
+          imgEl.onload = () => {
+            state.resolvedLocalCover[albumItem.id] = candidate;
+            imgEl.classList.remove("hidden");
+          };
+          imgEl.src = candidate;
+        };
+        tryNextLocal();
+      } else {
+        applyOnlineFallback();
+      }
+    }
+
+    async function resolveOnlineFallbacks() {
+      for (const item of ALBUMS) {
+        let foundUrl = "";
+
+        if (item.itunesId) {
+          try {
+            const lookupRes = await fetch(`https://itunes.apple.com/lookup?id=${item.itunesId}&country=us`);
+            if (lookupRes.ok) {
+              const lookupData = await lookupRes.json();
+              const hit = lookupData.results && lookupData.results[0];
+              if (hit && hit.artworkUrl100) {
+                foundUrl = hit.artworkUrl100.replace("100x100bb", "600x600bb");
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (!foundUrl) {
+          try {
+            const url = `https://itunes.apple.com/search?term=${encodeURIComponent(item.itunesQuery)}&entity=album&country=us&limit=15`;
+            const res = await fetch(url);
+            if (res.ok) {
+              const data = await res.json();
+              if (data.results && data.results.length > 0) {
+                const matched = item.matchAlbum
+                  ? data.results.find((r) => item.matchAlbum(r))
+                  : data.results[0];
+                if (matched && matched.artworkUrl100) {
+                  foundUrl = matched.artworkUrl100.replace("100x100bb", "600x600bb");
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (!foundUrl && item.fallbackCover) {
+          foundUrl = item.fallbackCover;
+        }
+
+        if (foundUrl) {
+          state.onlineFallbacks[item.id] = foundUrl;
+          document.querySelectorAll(`img[data-album-id="${item.id}"][data-waiting-fallback="true"]`).forEach((imgEl) => {
+            delete imgEl.dataset.waitingFallback;
+            imgEl.onerror = () => imgEl.classList.add("hidden");
+            imgEl.onload = () => imgEl.classList.remove("hidden");
+            imgEl.src = foundUrl;
+          });
+        }
+      }
+    }
+
+    function triggerPlayerTextAnimation() {
+      const targets = [
+        { el: $("console-cover-frame"), cls: "player-cover-anim" },
+        { el: $("console-album-row"), cls: "player-anim-1" },
+        { el: $("console-track-title"), cls: "player-anim-2" },
+        { el: $("console-track-note"), cls: "player-anim-3" },
+        { el: $("console-metrics-row"), cls: "player-anim-4" }
+      ];
+
+      targets.forEach(({ el, cls }) => {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      });
+    }
+
+    function getResolvedAlbum(base) {
+      const lang = state.lang;
+      if (state.useAltMap[base.id] && base.alt) {
+        return {
+          ...base,
+          releaseDateText: base.releaseDate[lang],
+          typeLabelText: base.typeLabel[lang],
+          track: base.alt.track,
+          streamsText: base.alt.streams[lang],
+          ytViewsText: base.alt.ytViews[lang],
+          spotifyId: base.alt.spotifyId,
+          youtubeUrl: base.alt.youtubeUrl,
+          noteText: base.alt.note[lang],
+          altLabelText: base.alt.label[lang],
+          isAlt: true
+        };
+      }
+      return {
+        ...base,
+        releaseDateText: base.releaseDate[lang],
+        typeLabelText: base.typeLabel[lang],
+        streamsText: base.streams[lang],
+        ytViewsText: base.ytViews[lang],
+        noteText: base.note[lang],
+        altLabelText: base.alt ? base.alt.label[lang] : "",
+        isAlt: false
+      };
+    }
+
+    function selectAlbum(albumId, shouldScroll = false, animateText = true) {
+      state.activeId = albumId;
+      const base = ALBUMS.find((a) => a.id === albumId) || ALBUMS[0];
+      const current = getResolvedAlbum(base);
+      const t = UI_STRINGS[state.lang];
+
+      $("console-index").textContent = `${current.index} / 13`;
+      $("console-album-name").textContent = current.album;
+      $("console-release-date").textContent = current.releaseDateText;
+      $("console-track-title").textContent = current.track;
+      $("console-track-note").textContent = current.noteText;
+      $("console-streams").textContent = current.streamsText;
+      $("console-yt-views").textContent = current.ytViewsText;
+      $("console-yt-external").href = current.youtubeUrl;
+      $("cover-year-tag").textContent = String(current.year);
+      $("cover-type-tag").textContent = current.typeLabelText;
+
+      $("mini-track-title").textContent = current.track;
+      $("mini-album-title").textContent = `${current.album} · ${current.year}`;
+
+      if (animateText) {
+        triggerPlayerTextAnimation();
+      }
+
+      drawAbstractCover($("active-cover-canvas"), current.seed, `${current.index} // ${current.album}`);
+      drawAbstractCover($("mini-cover-canvas"), current.seed, current.index);
+
+      bindCoverToImg($("active-cover-img"), base);
+      bindCoverToImg($("mini-cover-img"), base);
+
+      const spotifyTheme = state.isDark ? "0" : "1";
+      const embedFrame = $("spotify-embed-frame");
+      const targetSrc = `https://open.spotify.com/embed/track/${current.spotifyId}?utm_source=generator&theme=${spotifyTheme}`;
+      if (embedFrame.src !== targetSrc) {
+        embedFrame.src = targetSrc;
+      }
+
+      const altBar = $("alt-switcher-bar");
+      if (current.alt) {
+        altBar.classList.remove("hidden");
+        $("alt-switcher-label").innerHTML = current.isAlt
+          ? `${t.altPrimaryPrefix} <strong class="ink-main">${base.track}</strong>`
+          : `${t.altSecondaryPrefix} <strong class="ink-main">${current.altLabelText}</strong>`;
+      } else {
+        altBar.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".album-tile").forEach((tile) => {
+        const active = tile.dataset.id === current.id;
+        tile.classList.toggle("is-selected", active);
+        const statusEl = tile.querySelector(".tile-status");
+        if (statusEl) {
+          statusEl.textContent = active ? t.tileActive : t.tilePlay;
+          statusEl.className = `tile-status px-2.5 py-0.5 rounded-full ${
+            active ? "accent-pill" : "surface-muted"
+          } text-[10px] tracking-wider transition`;
+        }
+      });
+
+      if (shouldScroll) {
+        $("player-console").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderDiscography() {
+      const grid = $("discography-grid");
+      grid.textContent = "";
+      const t = UI_STRINGS[state.lang];
+
+      const filtered = ALBUMS.filter(
+        (item) => state.filter === "all" || item.type === state.filter
+      );
+
+      filtered.forEach((raw, idx) => {
+        const item = getResolvedAlbum(raw);
+        const isSelected = item.id === state.activeId;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.dataset.id = item.id;
+        card.style.transitionDelay = `${Math.min(idx * 40, 320)}ms`;
+        card.className = `album-tile fade-rise rounded-2xl p-4 text-left flex flex-col justify-between gap-4 group ${
+          isSelected ? "is-selected" : ""
+        }`;
+
+        card.innerHTML = `
+          <div class="space-y-3.5 w-full">
+            <div class="flex items-center justify-between font-tech text-[11px] ink-ter">
+              <span>${item.index} // ${item.year}</span>
+              <span class="tile-status px-2.5 py-0.5 rounded-full ${
+                isSelected ? "accent-pill" : "surface-muted"
+              } text-[10px] tracking-wider transition">${isSelected ? t.tileActive : t.tilePlay}</span>
+            </div>
+
+            <div class="relative w-full aspect-square rounded-xl overflow-hidden surface-muted border border-hair">
+              <canvas class="tile-cover-canvas w-full h-full block" width="320" height="320"></canvas>
+              <img alt="${item.album}" class="tile-cover-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="font-tech text-[10px] uppercase tracking-[0.14em] ink-ter">${item.album}</div>
+              <div class="font-avant font-bold text-base ink-main leading-snug line-clamp-1">${item.track}</div>
+              <p class="text-xs ink-sec line-clamp-2 leading-relaxed pt-0.5">${item.noteText}</p>
+            </div>
+          </div>
+
+          <div class="w-full pt-3 border-t border-hair flex items-center justify-between font-tech text-[11px] ink-ter">
+            <span>Spotify: <strong class="ink-main">${item.streamsText}</strong></span>
+            <span>${item.typeLabelText}</span>
+          </div>
+        `;
+
+        const tileCanvas = card.querySelector(".tile-cover-canvas");
+        drawAbstractCover(tileCanvas, item.seed, `${item.index} // ${item.year}`);
+        bindCoverToImg(card.querySelector(".tile-cover-img"), raw);
+
+        card.addEventListener("click", () => selectAlbum(item.id, true, true));
+        grid.appendChild(card);
+        revealObserver.observe(card);
+      });
+    }
+
+    function renderChronology() {
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const lang = state.lang;
+      $("today-label").textContent = todayISO;
+
+      const upcoming = CHRONOLOGY.filter((e) => e.date >= todayISO).sort((a, b) => a.date.localeCompare(b.date));
+      const past = CHRONOLOGY.filter((e) => e.date < todayISO).sort((a, b) => b.date.localeCompare(a.date));
+
+      $("upcoming-count").textContent = String(upcoming.length);
+      $("past-count").textContent = String(past.length);
+
+      const upList = $("upcoming-list");
+      const pastList = $("past-list");
+      upList.textContent = "";
+      pastList.textContent = "";
+
+      upcoming.forEach((ev) => {
+        const box = document.createElement("article");
+        box.className = "porcelain-card rounded-2xl p-6 space-y-2 border-l-2 border-strong";
+        box.innerHTML = `
+          <div class="font-tech text-xs font-bold uppercase tracking-wider ink-main">${ev.displayDate[lang]}</div>
+          <h3 class="font-avant font-bold text-xl ink-main">${ev.title[lang]}</h3>
+          <div class="font-tech text-xs ink-sec">${ev.location[lang]}</div>
+          <p class="text-xs ink-sec leading-relaxed pt-1">${ev.details[lang]}</p>
+        `;
+        upList.appendChild(box);
+      });
+
+      past.forEach((ev) => {
+        const box = document.createElement("article");
+        box.className = "surface-solid border border-hair rounded-2xl p-4 sm:p-5 space-y-1 transition hover:border-strong";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 font-tech text-[11px] ink-ter">
+            <span>${ev.displayDate[lang]}</span>
+            <span>${ev.location[lang]}</span>
+          </div>
+          <h3 class="font-semibold text-sm ink-main">${ev.title[lang]}</h3>
+          <p class="text-xs ink-sec leading-relaxed">${ev.details[lang]}</p>
+        `;
+        pastList.appendChild(box);
+      });
+    }
+
+    function startCountdown() {
+      const target = new Date("2027-02-07T17:00:00-08:00").getTime();
+      function update() {
+        const diff = Math.max(0, target - Date.now());
+        $("cd-days").textContent = String(Math.floor(diff / 86400000));
+        $("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        $("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        $("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      localStorage.setItem("lg_lang", lang);
+      document.documentElement.lang = lang;
+      const t = UI_STRINGS[lang];
+
+      $("lang-ru-btn").className = lang === "ru"
+        ? "px-2.5 py-1 rounded-full accent-pill font-bold transition"
+        : "px-2.5 py-1 rounded-full ink-sec hover:opacity-80 transition";
+      $("lang-en-btn").className = lang === "en"
+        ? "px-2.5 py-1 rounded-full accent-pill font-bold transition"
+        : "px-2.5 py-1 rounded-full ink-sec hover:opacity-80 transition";
+
+      $("nav-player").textContent = t.navPlayer;
+      $("nav-albums").textContent = t.navAlbums;
+      $("nav-chrono").textContent = t.navChrono;
+      $("header-listen-btn").textContent = t.headerListen;
+      $("hero-subtitle").innerHTML = t.heroSubtitle;
+      $("status-kicker").textContent = t.statusKicker;
+      $("status-date").textContent = t.statusDate;
+      $("status-headline").textContent = t.statusHeadline;
+      $("status-body").innerHTML = t.statusBody;
+      $("hero-cta-play").textContent = t.heroCtaPlay;
+      $("hero-cta-catalog").textContent = t.heroCtaCatalog;
+      $("cd-lbl-days").textContent = t.cdDays;
+      $("cd-lbl-hours").textContent = t.cdHours;
+      $("cd-lbl-mins").textContent = t.cdMins;
+      $("cd-lbl-secs").textContent = t.cdSecs;
+      $("console-kicker").textContent = t.consoleKicker;
+      $("prev-era-btn").textContent = t.prevBtn;
+      $("next-era-btn").textContent = t.nextBtn;
+      $("console-album-prefix").textContent = t.albumPrefix;
+      $("console-yt-external").textContent = t.ytExternal;
+      $("alt-switcher-btn").textContent = t.altSwitchBtn;
+      $("disco-kicker").textContent = t.discoKicker;
+      $("disco-title").textContent = t.discoTitle;
+      $("disco-desc").textContent = t.discoDesc;
+      $("flt-all").textContent = t.fltAll;
+      $("flt-solo").textContent = t.fltSolo;
+      $("flt-soundtrack").textContent = t.fltSoundtrack;
+      $("flt-jazz").textContent = t.fltJazz;
+      $("live-exclusive-note").innerHTML = t.liveExclusive;
+      $("chrono-kicker").textContent = t.chronoKicker;
+      $("chrono-title").textContent = t.chronoTitle;
+      $("chrono-sync-lbl").textContent = t.chronoSync;
+      $("upcoming-heading").textContent = t.upcomingHeading;
+      $("past-heading").textContent = t.pastHeading;
+      $("mini-open-lbl").textContent = t.miniOpen;
+
+      selectAlbum(state.activeId, false, true);
+      renderDiscography();
+      renderChronology();
+    }
+
+    function initAbstractSculpture() {
+      const canvas = $("abstract-sculpture");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let size = 440;
+      let pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+      let time = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        size = Math.max(260, rect.width || 440);
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.tx = (e.clientX - rect.left) / rect.width;
+        pointer.ty = (e.clientY - rect.top) / rect.height;
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        pointer.tx = 0.5;
+        pointer.ty = 0.5;
+      });
+
+      function drawBlob(cx, cy, baseRadius, lobes, phase, fillStyle, strokeStyle) {
+        const steps = 140;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const theta = (i / steps) * Math.PI * 2;
+          const wave1 = Math.sin(theta * lobes + phase) * 14;
+          const wave2 = Math.cos(theta * (lobes + 2) - phase * 1.3) * 8;
+          const pullX = (pointer.x - 0.5) * 28 * Math.cos(theta);
+          const pullY = (pointer.y - 0.5) * 28 * Math.sin(theta);
+          const r = baseRadius + wave1 + wave2 + pullX + pullY;
+          const x = cx + Math.cos(theta) * r;
+          const y = cy + Math.sin(theta) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        if (fillStyle) {
+          ctx.fillStyle = fillStyle;
+          ctx.fill();
+        }
+        if (strokeStyle) {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      function render() {
+        time += 0.016;
+        pointer.x += (pointer.tx - pointer.x) * 0.07;
+        pointer.y += (pointer.ty - pointer.y) * 0.07;
+
+        const dark = state.isDark;
+        ctx.clearRect(0, 0, size, size);
+        const cx = size * 0.5;
+        const cy = size * 0.5;
+
+        ctx.strokeStyle = dark ? "rgba(255, 255, 255, 0.11)" : "rgba(13, 14, 17, 0.09)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.43, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.setLineDash([3, 6]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.36, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const g1 = ctx.createRadialGradient(
+          cx - size * 0.1,
+          cy - size * 0.12,
+          size * 0.04,
+          cx,
+          cy,
+          size * 0.35
+        );
+        if (dark) {
+          g1.addColorStop(0, "rgba(243, 244, 247, 0.22)");
+          g1.addColorStop(0.55, "rgba(95, 102, 118, 0.16)");
+          g1.addColorStop(1, "rgba(20, 22, 28, 0.25)");
+        } else {
+          g1.addColorStop(0, "#ffffff");
+          g1.addColorStop(0.55, "#dfe3eb");
+          g1.addColorStop(1, "rgba(185, 192, 204, 0.25)");
+        }
+        drawBlob(
+          cx,
+          cy,
+          size * 0.29,
+          3,
+          time * 0.9,
+          g1,
+          dark ? "rgba(255, 255, 255, 0.16)" : "rgba(13, 14, 17, 0.14)"
+        );
+
+        const g2 = ctx.createLinearGradient(
+          cx - size * 0.22,
+          cy - size * 0.22,
+          cx + size * 0.24,
+          cy + size * 0.24
+        );
+        if (dark) {
+          g2.addColorStop(0, "#2f3441");
+          g2.addColorStop(0.45, "#191c24");
+          g2.addColorStop(0.8, "#4c5366");
+          g2.addColorStop(1, "#222630");
+        } else {
+          g2.addColorStop(0, "#ffffff");
+          g2.addColorStop(0.45, "#eceff4");
+          g2.addColorStop(0.8, "#c2c7d1");
+          g2.addColorStop(1, "#ffffff");
+        }
+        drawBlob(
+          cx,
+          cy,
+          size * 0.21,
+          4,
+          -time * 1.15,
+          g2,
+          dark ? "rgba(255, 255, 255, 0.24)" : "rgba(13, 14, 17, 0.22)"
+        );
+
+        drawBlob(
+          cx,
+          cy,
+          size * 0.25,
+          5,
+          time * 0.65,
+          null,
+          dark ? "rgba(255, 255, 255, 0.18)" : "rgba(13, 14, 17, 0.16)"
+        );
+
+        requestAnimationFrame(render);
+      }
+
+      render();
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".fade-rise, .rule-expand").forEach((el) => revealObserver.observe(el));
+
+    function stepAlbum(delta) {
+      const idx = ALBUMS.findIndex((a) => a.id === state.activeId);
+      const next = ALBUMS[(idx + delta + ALBUMS.length) % ALBUMS.length];
+      selectAlbum(next.id, false, true);
+    }
+
+    $("prev-era-btn").addEventListener("click", () => stepAlbum(-1));
+    $("next-era-btn").addEventListener("click", () => stepAlbum(1));
+    $("mini-prev-btn").addEventListener("click", () => stepAlbum(-1));
+    $("mini-next-btn").addEventListener("click", () => stepAlbum(1));
+
+    $("alt-switcher-btn").addEventListener("click", () => {
+      state.useAltMap[state.activeId] = !state.useAltMap[state.activeId];
+      selectAlbum(state.activeId, false, true);
+      renderDiscography();
+    });
+
+    $("lang-ru-btn").addEventListener("click", () => applyLanguage("ru"));
+    $("lang-en-btn").addEventListener("click", () => applyLanguage("en"));
+
+    darkMediaQuery.addEventListener("change", (e) => {
+      state.isDark = e.matches;
+      selectAlbum(state.activeId, false, false);
+      renderDiscography();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.className = "filter-btn px-4 py-2 rounded-full surface-solid border border-hair ink-sec font-tech text-[11px] uppercase tracking-wider transition";
+        });
+        btn.className = "filter-btn px-4 py-2 rounded-full accent-pill font-tech text-[11px] uppercase tracking-wider transition";
+        renderDiscography();
+      });
+    });
+
+    initAbstractSculpture();
+    startCountdown();
+    applyLanguage(state.lang);
+    resolveOnlineFallbacks();
+  </script>
+</body>
+</html>
